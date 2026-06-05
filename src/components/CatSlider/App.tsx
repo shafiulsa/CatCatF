@@ -20,12 +20,11 @@ import { SLIDES } from "./data";
 import { ConcentricCounter } from "./components/ConcentricCounter";
 import { BackgroundVideo } from "./components/BackgroundVideo";
 import { TechDrawer } from "./components/TechDrawer";
-// import { useAmbientSynth } from "./hooks/useAmbientSynth";
 
 
 import "./index.css";
-import { useAmbientSynth } from "../../../../Main seact (another copy)/src/components/CatSlider/hooks/useAmbientSynth";
-// import { useAmbientSynth } from "./hooks/useAmbientSynth";
+import { useAmbientSynth } from "./hooks/useAmbientSynth";
+
 
 export default function CatSlider() {
   const [activeIndex, setActiveIndex] = useState<number>(0);
