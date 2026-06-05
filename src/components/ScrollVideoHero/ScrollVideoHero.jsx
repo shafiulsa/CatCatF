@@ -24,7 +24,7 @@ import './ScrollVideoHero.css';
  *  4. Video ends → annotation fades in.
  *  5. User clicks "+" → DetailDrawer slides in (scroll locked).
  */
-export default function ScrollVideoHero() {
+export default function ScrollVideoHero({ onCompleteStatusChange }) {
   /* ── State ── */
   const [isPreloading, setIsPreloading] = useState(true);
   const [loadProgress, setLoadProgress] = useState(0);
@@ -60,6 +60,13 @@ export default function ScrollVideoHero() {
       }, 400);
     });
   }, []);
+
+  /* ── Notify App of completion status ── */
+  useEffect(() => {
+    if (onCompleteStatusChange) {
+      onCompleteStatusChange(currentSection === SECTIONS.length);
+    }
+  }, [currentSection, onCompleteStatusChange]);
 
   /* ── Keep drawer open state in sync with scroll engine ── */
   useEffect(() => {

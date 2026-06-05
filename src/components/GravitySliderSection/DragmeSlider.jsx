@@ -1,66 +1,32 @@
 import { motion, useMotionValue } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useCallback } from "react";
 import { ArrowRight } from "lucide-react";
 import "./GravitySliderSection.css";
 
 export default function DragmeSlider({ isOverlapping, setIsOverlapping }) {
-  const [dragConstraints, setDragConstraints] = useState({ left: 0, right: 0 });
   const containerRef = useRef(null);
   const handleRef = useRef(null);
 
   // Motion value for x tracking
   const x = useMotionValue(0);
 
-  // Calculate matching horizontal bounds for parent container and child dragme size
-  const updateSize = () => {
+  // Stable overlap checker — always calls setIsOverlapping with the latest value
+  // React will bail out of re-renders if the value hasn't actually changed.
+  const checkOverlap = useCallback(() => {
     if (containerRef.current && handleRef.current) {
-      const containerW = containerRef.current.offsetWidth;
-      const handleW = handleRef.current.offsetWidth;
-      setDragConstraints({ left: 0, right: containerW - handleW });
+      const containerRect = containerRef.current.getBoundingClientRect();
+      const handleRect = handleRef.current.getBoundingClientRect();
+      const tolerance = 5; // pixels tolerance
+      const reached = handleRect.right >= containerRect.right - tolerance;
+      setIsOverlapping(reached);
     }
-  };
+  }, [setIsOverlapping]);
 
+  // Subscribe to motion-value changes — fires on every drag frame
   useEffect(() => {
-    updateSize();
-    const t = setTimeout(updateSize, 100);
-    window.addEventListener("resize", updateSize);
-    return () => {
-      clearTimeout(t);
-      window.removeEventListener("resize", updateSize);
-    };
-  }, []);
-
-  // Monitor position in real time using highly robust global pointer and drag events
-  useEffect(() => {
-    const checkOverlap = () => {
-      if (containerRef.current && handleRef.current) {
-        const endEl = containerRef.current.querySelector(".dragme-end-anchor");
-        if (endEl) {
-          const handleRect = handleRef.current.getBoundingClientRect();
-          const endRect = endEl.getBoundingClientRect();
-          // We set isOverlapping when the right bound of the handle touches or passes the end anchor left side
-          const check = handleRect.right >= (endRect.left - 4);
-          if (check !== isOverlapping) {
-            setIsOverlapping(check);
-          }
-        }
-      }
-    };
-
-    // Attach listeners on mouse, pointer, and touch moves to ensure immediate real-time synchronization
-    window.addEventListener("pointermove", checkOverlap);
-    window.addEventListener("mousemove", checkOverlap);
-    window.addEventListener("touchmove", checkOverlap);
-    
-    // Initial calculation check
-    checkOverlap();
-
-    return () => {
-      window.removeEventListener("pointermove", checkOverlap);
-      window.removeEventListener("mousemove", checkOverlap);
-      window.removeEventListener("touchmove", checkOverlap);
-    };
-  }, [setIsOverlapping, isOverlapping]);
+    const unsubscribe = x.on("change", checkOverlap);
+    return unsubscribe;
+  }, [x, checkOverlap]);
 
   return (
     <div
@@ -84,9 +50,11 @@ export default function DragmeSlider({ isOverlapping, setIsOverlapping }) {
       <motion.div
         ref={handleRef}
         drag="x"
-        dragConstraints={dragConstraints}
+        dragConstraints={containerRef}
         dragElastic={0}
         dragMomentum={false}
+        onDrag={checkOverlap}
+        onDragEnd={checkOverlap}
         style={{ x }}
         className="dragme-handle"
       >

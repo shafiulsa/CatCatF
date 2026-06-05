@@ -36,13 +36,22 @@
   position: absolute;
   top: 0;
   left: 0;
+  right: 0;
+  max-width: 1380px;
+  margin: 0 auto;
   width: 100%;
-  padding: 1.5rem 2rem;
+  padding: 1.5rem;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   z-index: 99;
   pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .gravity-header {
+    padding: 1.5rem 3rem;
+  }
 }
 
 .gravity-brand-left {
@@ -148,19 +157,19 @@
   bottom: 3rem;
   left: 0;
   width: 100%;
-  padding: 0 2rem;
+  padding: 0 1.5rem;
   z-index: 99;
   pointer-events: none;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 1024px) {
   .gravity-footer {
-    padding: 0 4rem;
+    padding: 0 3rem;
   }
 }
 
 .gravity-footer-inner {
-  max-width: 72rem;
+  max-width: 1380px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
