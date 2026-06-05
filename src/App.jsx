@@ -9,12 +9,13 @@ export default function App() {
 
   return (
     <>
-      <ScrollVideoHero onCompleteStatusChange={setHeroComplete} />
-      <div style={{ display: heroComplete ? 'block' : 'none' }}>
-        <CatSlider />
-        <GravitySliderSection />
-      </div>
-      {/* <CatSlider/> */}
+      {/* <ScrollVideoHero onCompleteStatusChange={setHeroComplete} /> */}
+      {/* <div style={{ display: heroComplete ? 'block' : 'none' }}> */}
+        {/* <CatSlider /> */}
+        {/* <GravitySliderSection /> */}
+      {/* </div> */}
+      <CatSlider/>
+      <GravitySliderSection/>
     </>
   );
 }

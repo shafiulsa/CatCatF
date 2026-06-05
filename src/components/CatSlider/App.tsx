@@ -22,7 +22,8 @@ import { BackgroundVideo } from "./components/BackgroundVideo";
 import { TechDrawer } from "./components/TechDrawer";
 // import { useAmbientSynth } from "./hooks/useAmbientSynth";
 
-import './index.css';
+
+import "./index.css";
 import { useAmbientSynth } from "../../../../Main seact (another copy)/src/components/CatSlider/hooks/useAmbientSynth";
 // import { useAmbientSynth } from "./hooks/useAmbientSynth";
 
@@ -136,7 +137,7 @@ export default function CatSlider() {
   };
 
   return (
-    <div ref={containerRef} className="relative w-full h-screen bg-[#030303] text-white flex flex-col justify-between overflow-hidden font-sans select-none max-w-[1380px] mx-auto px-6 lg:px-12" id="main-app-container">
+    <div ref={containerRef} className="relative w-full pt-3 h-screen bg-[#030303] text-white flex flex-col justify-between overflow-hidden font-sans select-none" id="main-app-container">
 
       {/* 1. Cinematic Background Video Loop layer */}
       <BackgroundVideo videoUrl={currentSlide.videoUrl} activeId={currentSlide.id} />
@@ -169,8 +170,8 @@ export default function CatSlider() {
 
 
       {/* 3. Global Navigation Header */}
-      <header className="relative z-30 w-full pt-8 pb-4" id="global-header">
-        <div className="max-w-[1380px] mx-auto w-full px-6 lg:px-12 flex items-center justify-between">
+      <header className="flex items-center justify-center relative z-30 w-full pt-8 pb-4" id="global-header">
+        <div className="mx-auto w-full px-6 lg:px-12 flex items-center justify-between" style={{ maxWidth: '1380px' }}>
           {/* Top Left Branding */}
           <div className="flex flex-col select-none" id="brand-left">
             <span className="font-mono text-xs font-bold tracking-[0.3em] text-blue-400 uppercase select-none opacity-90">
@@ -233,7 +234,7 @@ export default function CatSlider() {
         </div>
       </header>
 
-      <main className="flex-1 flex flex-col relative z-20 pointer-events-none" id="main-center-stage">
+      <main className="flex-1 flex items-center justify-center flex-col relative z-20 pointer-events-none" id="main-center-stage">
 
         {/* Absolute center Concentric Counter */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
@@ -247,13 +248,13 @@ export default function CatSlider() {
         </div>
 
         {/* Max-width container for the text panel to align left-center */}
-        <div className="max-w-[1380px] w-full mx-auto px-6 lg:px-12 flex-1 flex flex-col justify-center">
+        <div className="w-full mx-auto px-6 lg:px-12 flex-1 flex flex-col justify-center" style={{ maxWidth: '1380px' }}>
 
-          <div className="pointer-events-auto text-left max-w-full pl-6" id="text-dissolve-panel">
+          <div className="pointer-events-auto text-left pl-6" id="text-dissolve-panel" style={{ maxWidth: '520px' }}>
 
             {/* Horizontal indicators placed above text */}
             <div
-              className="w-full flex items-center justify-start gap-3 mb-12 pointer-events-auto"
+              className="flex items-center pb-3 justify-start gap-3 pb-5 pointer-events-auto"
               id="slider-horizontal-progress-nav"
             >
               {SLIDES.map((slide, idx) => (
@@ -289,7 +290,8 @@ export default function CatSlider() {
             </h2>
             <p
               ref={descRef}
-              className="text-xs lg:text-[13px] font-sans text-gray-400/90 leading-relaxed w-full mb-2"
+              className="text-xs lg:text-[13px] font-sans text-gray-400/90 leading-relaxed mb-2"
+              style={{ maxWidth: '380px' }}
             >
               {currentSlide.description}
             </p>
@@ -297,15 +299,15 @@ export default function CatSlider() {
         </div>
       </main>
 
-      <footer className="relative z-30 w-full pb-8 pt-4" id="app-footer-bar">
-        <div className="max-w-[1380px] mx-auto w-full px-6 lg:px-12 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+      <footer className="relative flex items-center justify-center z-30 w-full pb-8 pt-4" id="app-footer-bar">
+        <div className="mx-auto w-full px-6 lg:px-12 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6" style={{ maxWidth: '1380px' }}>
 
           {/* Left Side: Empty now (moved to center) but keeps layout space if needed */}
           <div className="max-w-xl flex flex-col items-start text-left" id="footer-left-content">
           </div>
 
           {/* Right Side: Navigation details & badging */}
-          <div className="flex flex-col items-start lg:items-end justify-between lg:h-36" id="footer-right-content">
+          <div className="flex flex-col items-start lg:items-end justify-between lg:h-6" id="footer-right-content">
 
             {/* Click hint to prompt scrolling */}
             <div className="hidden lg:flex items-center gap-1.5 opacity-40 hover:opacity-75 transition-opacity duration-300 select-none pb-4" id="scroll-prompt-block">
